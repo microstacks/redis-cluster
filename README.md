@@ -5,27 +5,30 @@ Change License: MPL-2.0 (see LICENSE). -->
 
 # Redis Cluster
 
-Six Redis vectors form a cluster with three primaries and one replica per primary.
+Requires [Microstacks alpha.2](https://github.com/microstacks/shell/releases/tag/v0.1.0-alpha.2) or later.
 
-This repository is a [Microstacks Block Stack](https://github.com/microstacks/stack).
-Use a [Shell](https://github.com/microstacks/shell) build with GitHub deployment
-support; the published alpha.1 binary does not include it.
+## Structure
+
+Router: Caddy.
+
+```text
+/                      Redis Insight (component)
+|-- redis              Redis (service: 3 primaries, 3 replicas)
+|   `-- redis          -> /redis (peer link)
+`-- config             Cluster setup (one-shot component)
+    `-- redis          -> /redis
+```
 
 ## Deploy
 
 ```sh
-stack deploy --stage github.com/microstacks/redis-cluster-example redis-cluster.microstacks.local
-for replica in 2 3 4 5 6; do
-  stack scale redis-cluster.microstacks.local/redis
-done
+stack deploy --stage github.com/microstacks/redis-cluster-example redis-cluster.microstacks.local && \
+stack scale redis-cluster.microstacks.local/redis && \
+stack scale redis-cluster.microstacks.local/redis && \
+stack scale redis-cluster.microstacks.local/redis && \
+stack scale redis-cluster.microstacks.local/redis && \
+stack scale redis-cluster.microstacks.local/redis && \
 stack snap -r redis-cluster.microstacks.local
-stack ps -r redis-cluster.microstacks.local
 ```
 
-Visit [redis-cluster.microstacks.local](http://redis-cluster.microstacks.local/). The configuration job joins the cluster after all six endpoints respond. Open Redis Insight after the job completes.
-
-## Clean Up
-
-```sh
-stack kill -r redis-cluster.microstacks.local
-```
+Open [Redis Insight](http://redis-cluster.microstacks.local/) after the configuration job completes. The seed endpoint inside Redis Insight is `127.0.0.1:6379`.
