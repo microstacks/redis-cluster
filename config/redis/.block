@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "type": "service",
+  "name": "redis",
+  "path": "/config/redis",
+  "hash": "e6487672c3da28bb2919d97b5ba742af",
+  "image": {
+    "name": "redis",
+    "version": "8.8.1"
+  },
+  "env": [
+    {
+      "key": "com.microstacks.block.bind",
+      "value": "true"
+    }
+  ],
+  "endpoints": [
+    {
+      "port": 6379,
+      "protocol": "tcp"
+    },
+    {
+      "port": 16379,
+      "protocol": "tcp"
+    }
+  ],
+  "link": "redis-cluster-example/redis",
+  "rank": 2,
+  "health": {}
+}

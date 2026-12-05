@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "type": "service",
+  "name": "redis",
+  "path": "/redis",
+  "hash": "fb157c9aef2d4e67456aa80cad043241",
+  "image": {
+    "name": "redis",
+    "version": "8.8.1"
+  },
+  "command": [
+    "redis-server"
+  ],
+  "args": [
+    "--cluster-enabled",
+    "yes",
+    "--appendonly",
+    "yes",
+    "--cluster-announce-ip",
+    "${BIND_ADDR}"
+  ],
+  "env": [
+    {
+      "key": "PATH",
+      "value": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+    },
+    {
+      "key": "REDIS_VERSION",
+      "value": "8.8.1"
+    },
+    {
+      "key": "com.microstacks.block.bind",
+      "value": "true"
+    }
+  ],
+  "endpoints": [
+    {
+      "port": 6379,
+      "protocol": "tcp"
+    },
+    {
+      "port": 16379,
+      "protocol": "tcp"
+    }
+  ],
+  "mode": "relative",
+  "rank": 2,
+  "health": {
+    "Disabled": true
+  }
+}

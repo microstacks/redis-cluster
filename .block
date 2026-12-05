@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "type": "component",
+  "name": "redis/redisinsight",
+  "path": "/",
+  "hash": "4b25403c41aef186ce5893d9c55b833e",
+  "image": {
+    "name": "redis/redisinsight",
+    "version": "3.8.0"
+  },
+  "command": [
+    "./docker-entry.sh",
+    "node",
+    "redisinsight/api/dist/src/main"
+  ],
+  "env": [
+    {
+      "key": "PATH",
+      "value": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+    },
+    {
+      "key": "NODE_VERSION",
+      "value": "22.22.0"
+    },
+    {
+      "key": "YARN_VERSION",
+      "value": "1.22.22"
+    },
+    {
+      "key": "RI_SEGMENT_WRITE_KEY",
+      "value": "lK5MNZgHbxj6vQwFgqZxygA0BiDQb32n"
+    },
+    {
+      "key": "RI_APP_BUILD_COMMIT_SHA",
+      "value": "815499a8e90021a1babd3ada48217a89fdd702d1"
+    },
+    {
+      "key": "NODE_ENV",
+      "value": "production"
+    },
+    {
+      "key": "RI_SERVE_STATICS",
+      "value": "true"
+    },
+    {
+      "key": "RI_BUILD_TYPE",
+      "value": "DOCKER_ON_PREMISE"
+    },
+    {
+      "key": "RI_APP_FOLDER_ABSOLUTE_PATH",
+      "value": "/data"
+    },
+    {
+      "key": "RI_REDIS_HOST",
+      "value": "127.0.0.1"
+    },
+    {
+      "key": "RI_REDIS_PORT",
+      "value": "6379"
+    },
+    {
+      "key": "com.microstacks.block.bind",
+      "value": "true"
+    }
+  ],
+  "endpoints": [
+    {
+      "port": 5540,
+      "protocol": "tcp",
+      "virtual": 80
+    }
+  ],
+  "mode": "relative",
+  "rank": 1,
+  "health": {
+    "Disabled": true
+  }
+}

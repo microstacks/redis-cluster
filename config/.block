@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "type": "component",
+  "name": "config",
+  "path": "/config",
+  "hash": "c0e2bb88e3457cb0f8574eecc61f2155",
+  "image": {
+    "name": "redis",
+    "version": "8.8.1"
+  },
+  "command": [
+    "redis-cli"
+  ],
+  "args": [
+    "--cluster",
+    "create",
+    "127.0.0.1:6379",
+    "127.0.0.2:6379",
+    "127.0.0.3:6379",
+    "127.0.0.4:6379",
+    "127.0.0.5:6379",
+    "127.0.0.6:6379",
+    "--cluster-replicas",
+    "1",
+    "--cluster-yes"
+  ],
+  "env": [
+    {
+      "key": "PATH",
+      "value": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+    },
+    {
+      "key": "REDIS_VERSION",
+      "value": "8.8.1"
+    },
+    {
+      "key": "com.microstacks.block.bind",
+      "value": "true"
+    },
+    {
+      "key": "com.microstacks.require.endpoint",
+      "value": "127.0.0.1:6379,127.0.0.2:6379,127.0.0.3:6379,127.0.0.4:6379,127.0.0.5:6379,127.0.0.6:6379"
+    }
+  ],
+  "endpoints": [
+    {
+      "port": 6379,
+      "protocol": "tcp",
+      "virtual": 80
+    }
+  ],
+  "labels": {
+    "com.microstacks.restart.policy": "none"
+  },
+  "mode": "relative",
+  "rank": 1,
+  "health": {
+    "Disabled": true
+  }
+}
